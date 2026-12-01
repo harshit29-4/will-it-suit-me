@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-26T14:52:41.829Z",
+ "run_at": "2026-12-01T17:26:31.046Z",
  "passed": 5,
  "total": 5,
  "results": [
@@ -29,7 +29,7 @@
   },
   {
    "id": "G1",
-   "test": "card_check events hold no typed text (7 checked)",
+   "test": "card_check events hold no typed text (13 checked)",
    "pass": true,
    "detail": ""
   }

@@ -1,6 +1,6 @@
 {
  "base": "https://will-it-suit-me.vercel.app",
- "run_at": "2026-11-26T15:05:04.207Z",
+ "run_at": "2026-12-01T17:27:18.939Z",
  "passed": 29,
  "total": 29,
  "results": [
@@ -14,7 +14,7 @@
    "id": "H1",
    "test": "static pages: median server time < 1 s",
    "pass": true,
-   "detail": "median 502 ms, max 1574 ms"
+   "detail": "median 406 ms, max 1319 ms"
   },
   {
    "id": "F1",
@@ -168,7 +168,7 @@
   },
   {
    "id": "F8",
-   "test": "no secret in 10 client scripts (4 keys compared)",
+   "test": "no secret in 10 client scripts (3 keys compared)",
    "pass": true,
    "detail": ""
   },
