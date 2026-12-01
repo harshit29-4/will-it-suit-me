@@ -1,4 +1,10 @@
 .vercel
 .env*
+!.env.example
 eval/progress.json
 *.tsbuildinfo
+node_modules/
+.next/
+out/
+.DS_Store
+Thumbs.db

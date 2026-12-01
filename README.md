@@ -2,6 +2,8 @@
 
 Live: https://will-it-suit-me.vercel.app
 
+Part of the NextLeap Blinkit case study. The discovery engine that found the problem (reviews analysis, interviews, deck) is in [blinkit-discovery-engine](https://github.com/harshit29-4/blinkit-discovery-engine). This app moved here from that repo's `mvp/` folder on 1 Dec 2026.
+
 A quick-commerce prototype built on the Part 2–3 finding: shoppers skip a new category not because they fear a bad
 buy, but because the listing doesn't answer **the one practical question that decides it**, and that question
 changes with the category (ripe for tonight? fast-charges my phone? can I exchange it? can I get a hand inside to
