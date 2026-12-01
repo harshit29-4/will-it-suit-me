@@ -93,7 +93,7 @@ failure (the model claimed a stated detail was missing); the checks blocked it a
 - `lib/catalog.ts`: 54 invented products in 7 categories (the ones interviewees hesitated over), invented brands, no
   Blinkit data. `UNSTATED` lists the deciding details deliberately left out.
 - `lib/shoppers.ts`: three demo personas with simulated order histories (for "New for you").
-- Supabase (`supabase/migrations/0018_mvp.sql`): `mvp_baskets` (shared orders) and `mvp_events` (usage for the
+- Supabase (`supabase/migrations/0018_mvp.sql` and `0019_mvp_cart.sql`, already applied; the tables live in the engine's Supabase project): `mvp_baskets` (shared orders) and `mvp_events` (usage for the
   usability round: views, card checks with the verdict only, searches, scans, shares, basket adds; a random session id
   and the demo persona, nothing about the person). Server-only: RLS on, no anon access.
   Events before 2026-11-25 18:16 UTC are development tests; count the usability round from after that.
