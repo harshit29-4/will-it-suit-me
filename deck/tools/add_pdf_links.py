@@ -14,7 +14,20 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.annotations import Link
 
 NAV_LEFTS = [67, 257, 447, 638, 828, 1018, 1208, 1399, 1589, 1779]
-NOTE = "https://blinkit-discovery-engine-six.vercel.app/interviews/p{}"
+# Interview notes: Google Docs in the shared "NL Blinkit interviews" Drive folder (view-only by link),
+# so the deck's links carry no GitHub account name.
+NOTE_IDS = {
+    1: "1HkVGSM7u-lWupuxFiHuZPmpyHSvaP4E8NZrInaGsd0Y",
+    2: "14xsyOcnjqdFOV1R0yivCdOSDZh-IKMjeldz_H1U2RKc",
+    3: "1KfkvoaQh22R5LUz0wk8NmwRe7_2V6GiPAF2cr5enXj0",
+    4: "1oB1i_TYfaysmqojSdQPJ686IBMLK75F4wZksP2KmyNs",
+    5: "1HeUZVRFNdsd_34ozs0WboMiF7a4YDTjwsNVdvgn8T9g",
+    6: "1Iu32nTgAL1X4rigBW4cBJ41s_iB81dpVlmSAvKeDYic",
+}
+
+
+def note_url(p):
+    return f"https://docs.google.com/document/d/{NOTE_IDS[p]}/edit"
 
 # slide 5: hypothesis table, one column per interview
 VALIDATION_COLS = {1: 620, 2: 668, 3: 715, 4: 763, 5: 810, 6: 857}
@@ -44,11 +57,11 @@ def main(src, dst):
 
     for p, cx in VALIDATION_COLS.items():
         writer.add_annotation(4, Link(rect=rect(cx - 22, 250, cx + 22, 662),
-                                      url=NOTE.format(p), border=[0, 0, 0]))
+                                      url=note_url(p), border=[0, 0, 0]))
         count += 1
     for cy, p in PROBLEM_ROWS:
         writer.add_annotation(5, Link(rect=rect(51, cy - 18, 290, cy + 18),
-                                      url=NOTE.format(p), border=[0, 0, 0]))
+                                      url=note_url(p), border=[0, 0, 0]))
         count += 1
 
     # The brief forbids the fellow's name anywhere in the deck, and Canva writes the account name
