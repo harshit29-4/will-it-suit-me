@@ -14,7 +14,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.annotations import Link
 
 NAV_LEFTS = [67, 257, 447, 638, 828, 1018, 1208, 1399, 1589, 1779]
-NOTE = "https://github.com/harshit29-4/will-it-suit-me/blob/main/docs/interviews/interview-{}.md"
+NOTE = "https://blinkit-discovery-engine-six.vercel.app/interviews/p{}"
 
 # slide 5: hypothesis table, one column per interview
 VALIDATION_COLS = {1: 620, 2: 668, 3: 715, 4: 763, 5: 810, 6: 857}
@@ -51,7 +51,13 @@ def main(src, dst):
                                       url=NOTE.format(p), border=[0, 0, 0]))
         count += 1
 
-    writer.add_metadata(dict(reader.metadata or {}))
+    # The brief forbids the fellow's name anywhere in the deck, and Canva writes the account name
+    # into /Author (plus design ids into /Keywords): drop both, keep the rest.
+    meta = {k: v for k, v in dict(reader.metadata or {}).items() if k not in ("/Author", "/Keywords")}
+    writer.metadata = meta  # replaces the cloned info dict (add_metadata would only add to it)
+    # Canva also writes the name into the XMP stream (dc:creator); drop that stream and any orphan copy.
+    writer.root_object.pop("/Metadata", None)
+    writer.compress_identical_objects()  # defaults also drop unreferenced objects
     with open(dst, "wb") as f:
         writer.write(f)
     print(f"added {count} links to {dst}")
