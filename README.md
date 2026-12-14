@@ -2,14 +2,21 @@
 
 Live: https://will-it-suit-me.vercel.app
 
-Part of the NextLeap Blinkit case study. The discovery engine that found the problem (reviews analysis, interviews, deck) is in [blinkit-discovery-engine](https://github.com/harshit29-4/blinkit-discovery-engine). This app moved here from that repo's `mvp/` folder on 1 Dec 2026.
+Part of the NextLeap Blinkit case study. The discovery engine that analyses public reviews (Part 1) is in its own repo, [blinkit-discovery-engine](https://github.com/harshit29-4/blinkit-discovery-engine). The deck, interviews and this MVP are kept here. The app moved here from that repo's `mvp/` folder on 1 Dec 2026.
 
-Case study documents, kept here with the app:
+## For reviewers
 
-- Deck (10 slides): [deck/NL Blinkit.pdf](deck/NL%20Blinkit.pdf)
-- Interviews (6) and their verdicts: [docs/interviews/v9-summary.md](docs/interviews/v9-summary.md), with the six notes alongside
-- Interview kit (hypotheses, screener, script): [docs/part2-interview-guide.md](docs/part2-interview-guide.md)
-- Discovery engine architecture: [docs/part1-architecture.md](docs/part1-architecture.md)
+| What | Where |
+|---|---|
+| Deck (10 slides) | [deck/NL Blinkit.pdf](deck/NL%20Blinkit.pdf) |
+| MVP, live | https://will-it-suit-me.vercel.app |
+| Discovery engine (Part 1), live | https://blinkit-discovery-engine-six.vercel.app |
+| Interviews (6) and their verdicts | [docs/interviews/v9-summary.md](docs/interviews/v9-summary.md), with the six notes alongside |
+| Interview kit (hypotheses, screener, script) | [docs/part2-interview-guide.md](docs/part2-interview-guide.md) |
+| Discovery engine architecture | [docs/part1-architecture.md](docs/part1-architecture.md) |
+| How the MVP was tested, with every result | [TESTING.md](TESTING.md) |
+
+## The idea
 
 A quick-commerce prototype built on the Part 2–3 finding: shoppers skip a new category not because they fear a bad
 buy, but because the listing doesn't answer **the one practical question that decides it**, and that question
@@ -72,8 +79,8 @@ node scripts/live-prompts.ts [url] && node scripts/qa-search.ts [url] && node sc
 
 
 - `npm test`: offline unit tests for the checks (no network).
-- `npm run eval`: 45 fixed cases (`eval/cases.json`) through the same path the app uses → `eval/results.json`,
-  shown on `/how-it-works`. 17 cases have the deciding detail missing, so the only right answer is "not stated".
+- `npm run eval`: 51 fixed cases (`eval/cases.json`) through the same path the app uses → `eval/results.json`,
+  shown on `/how-it-works`. 18 cases have the deciding detail missing, so the only right answer is "not stated".
   **Release rule:** every case passes the checks and no "not stated" case gets an invented answer.
 
 ### Live stress test of the "Check it for your situation" box
